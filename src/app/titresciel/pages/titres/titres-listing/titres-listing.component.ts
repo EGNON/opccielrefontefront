@@ -23,6 +23,7 @@ import {QualiteTitreService} from "../../../services/qualite-titre.service";
 import {TitreService} from "../../../services/titre.service";
 import {TableauAmortissementComponent} from "../../modal/tableau-amortissement/tableau-amortissement.component";
 import { LibrairiesService } from '../../../../services/librairies.service';
+import { Historiquenominal } from '../../modal/historiquenominal/historiquenominal';
 
 @Component({
     selector: 'app-titres-listing',
@@ -197,6 +198,10 @@ export class TitresListingComponent implements OnInit, OnDestroy, AfterViewInit{
                 <li>
                     <a type="button" class="dropdown-item"  data-qualite="${this.qualite.libelleQualite}" data-action="fiche" data-id="${full.idTitre}">Fiche titre</a>
                 </li>`;
+        const historiquenominal = `
+                <li>
+                    <a type="button" class="dropdown-item"  data-qualite="${this.qualite.libelleQualite}" data-action="historiquenominal" data-id="${full.idTitre}">Historique nominal</a>
+                </li>`;
         const parentActionEnd = `</ul></div>`;
         const actions = [];
         actions.push(parentActionStart);
@@ -204,7 +209,7 @@ export class TitresListingComponent implements OnInit, OnDestroy, AfterViewInit{
         actions.push(edit);
         actions.push(tabAmorti);
         actions.push(fiche);
-        // actions.push(autresQualites);
+        actions.push(historiquenominal);
         actions.push(separator);
         actions.push(delete1);
         actions.push(parentActionEnd);
@@ -271,6 +276,17 @@ export class TitresListingComponent implements OnInit, OnDestroy, AfterViewInit{
        
           this.imprimerFiche(qualite,id);
         
+        break;
+
+        case 'historiquenominal':
+        // const modalRef = this.modalService.open(ChangerQualitePersonneComponent, this.modalConfig);
+        const modalRefHNominal = this.modalService.open(Historiquenominal, this.modalConfig);
+        modalRefHNominal.componentInstance.idTitre = id;
+        modalRefHNominal.componentInstance.qualite = qualite;
+        /*modalRef.componentInstance.passEntry.subscribe((receivedEntry:any) => {
+          //this.currentOpcvm = receivedEntry;
+          //console.log("RESP === ", receivedEntry);
+        });*/
         break;
 
       case 'delete':

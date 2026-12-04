@@ -13,7 +13,53 @@ export class LibrairiesService {
   registreActionnaires(param: any) {
     return this.http.post<any>(`${this.API_URL}/etats/registre/actionnaire/opcvm/xxxxxxx`, param);
   }
-
+  genererConstitutionCapital(param: any) {
+    return this.http.post<any>(`${this.API_URL}/opcvm/genererconstitutioncapital/liste`, param);
+  }
+  afficherConstitutionCapital(param: any) {
+    return this.http.post<any>(`${this.API_URL}/opcvm/constitutioncapital/liste`, param);
+  }
+  enregistrerConstitutionCaital(param: any) {
+    return this.http.post<any>(`${this.API_URL}/opcvm/enregistrer/constitutioncapital`, param);
+  }
+  confirmerVerificationConstitutionCaital(param: any) {
+    return this.http.post<any>(`${this.API_URL}/opcvm/confirmerverification/constitutioncapital`, param);
+  }
+  telechargerVerificationConstitutionCapital(param: any) {
+    return this.http.post<any>(`${this.API_URL}/opcvm/etats/verifierconstitutioncapital`, param,
+       {responseType: 'blob' as any }
+    );
+  }
+   verifierConstitutionCapitalN1N2(param: any) {
+    return this.http.post<any>(`${this.API_URL}/opcvm/etats/verifierconstitutioncapitaln1n2`,param
+      , {responseType: 'blob' as any,
+    observe: 'response' }
+    );
+  }
+  validerNiveauN1N2ConstitutionCaital(param: any) {
+    return this.http.post<any>(`${this.API_URL}/opcvm/validerniveau/constitutioncapital`, param);
+  }
+  abonnementwebMobile() {
+    return this.http.get<any>(`${this.API_URL}/abonnementweb`);
+  }
+  enregistrerAbonnementwebMobile(param:any) {
+    return this.http.post<any>(`${this.API_URL}/abonnementweb/enregistrer`,param);
+  }
+  afficherPersonnePhysiqueMorale_SP3() {
+    return this.http.get<any>(`${this.API_URL}/abonnementweb/personnephysiquemorale`);
+  }
+  afficherPersonnePhysiqueMorale_SP4() {
+    return this.http.get<any>(`${this.API_URL}/abonnementweb/personnephysiquemorale4`);
+  }
+  afficherPersonnePhysiqueMorale_SP5() {
+    return this.http.get<any>(`${this.API_URL}/abonnementweb/personnephysiquemorale5`);
+  }
+  historiqueNominal(idTitre:any) {
+    return this.http.get<any>(`${this.API_URL}/historiquenominal/${idTitre}`);
+  }
+  enregistrerHistoriqueNominal(param:any) {
+    return this.http.post<any>(`${this.API_URL}/enregistrerhistoriquenominal`,param);
+  }
   registreActionnaire(param: any) {
     return this.http.post<any>(`${this.API_URL}/registre/actionnaire/opcvm`, param);
   }

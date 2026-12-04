@@ -5,6 +5,7 @@ import {ActivatedRoute, Router} from "@angular/router";
 import {map} from "rxjs/operators";
 import {OpcvmService} from "../../../services/opcvm.service";
 import {PageInfoService} from "../../../../template/_metronic/layout";
+import { AuthService } from '../../../modules/auth';
 
 @Component({
     selector: 'app-opcvm-add-edit',
@@ -23,6 +24,7 @@ export class OpcvmAddEditComponent implements OnInit, AfterViewInit, OnChanges, 
   constructor(
     private router: Router,
     private pageInfo: PageInfoService,
+    private authService: AuthService,
     private entityService: OpcvmService,
     private cd: ChangeDetectorRef,
     private route: ActivatedRoute) {}
@@ -82,6 +84,7 @@ export class OpcvmAddEditComponent implements OnInit, AfterViewInit, OnChanges, 
 
             return {
               ...formValue,
+              userLogin: this.authService.currentUserValue.username,
               dateAgrement: dateAgrement,
               dateCreationOpcvm: dateCreationOpcvm,
               debutExerciceActuelOpcvm: dateDebExo

@@ -1,0 +1,386 @@
+<div class="row">
+
+  <!-- LISTE DES ABONNEMENTS -->
+  <div class="col-lg-5">
+
+  <div class="card h-100">
+
+    <div class="card-header">
+      <h3 class="card-title">LISTE</h3>
+    </div>
+
+    <div class="card-body p-2">
+
+      
+<div class="table-container"  [class.table-disabled]="tableDesactivee">
+
+  <table class="table table-bordered table-hover table-striped align-middle">
+
+    <thead>
+      <tr>
+        <th>N° ABONNEMENT</th>
+        <th>ACTIONNAIRE/DISTRIBUTEUR</th>
+        <th>DATE DEBUT</th>
+        <th>DATE FIN</th>
+        <th>EN COURS?</th>
+        <th>LOGIN</th>
+        <th>DERNIERE CONNEXION</th>
+        <th>CANAL CONNEXION</th>
+        <th>QUALITE</th>
+        <th>ID PERSONNE</th>
+        <th>...</th>
+      </tr>
+
+      <!-- Ligne des filtres -->
+      <tr>
+        <th>
+          <input class="form-control form-control-sm"
+                 [(ngModel)]="filtres.numAbonnement"
+                 placeholder="Rechercher...">
+        </th>
+
+        <th>
+          <input class="form-control form-control-sm"
+                 [(ngModel)]="filtres.denominationClient"
+                 placeholder="Actionnaire...">
+        </th>
+
+        <th>
+          <input class="form-control form-control-sm"
+                 [(ngModel)]="filtres.dateDebut"
+                 placeholder="JJ/MM/AAAA">
+        </th>
+
+        <th>
+          <input class="form-control form-control-sm"
+                 [(ngModel)]="filtres.dateFin"
+                 placeholder="JJ/MM/AAAA">
+        </th>
+
+        <th>
+          <select class="form-select form-select-sm"
+                  [(ngModel)]="filtres.estAbonnementEnCours">
+            <option value="">Tous</option>
+            <option value="true">Oui</option>
+            <option value="false">Non</option>
+          </select>
+        </th>
+
+        <th>
+          <input class="form-control form-control-sm"
+                 [(ngModel)]="filtres.login"
+                 placeholder="Login...">
+        </th>
+
+        <th>
+          <input class="form-control form-control-sm"
+                 [(ngModel)]="filtres.dateDerniereConnexion"
+                 placeholder="JJ/MM/AAAA">
+        </th>
+
+        <th>
+          <input class="form-control form-control-sm"
+                 [(ngModel)]="filtres.dernierCanalConnexion"
+                 placeholder="Canal...">
+        </th>
+
+        <th>
+          <input class="form-control form-control-sm"
+                 [(ngModel)]="filtres.qualite"
+                 placeholder="Qualité...">
+        </th>
+
+        <th>
+          <input class="form-control form-control-sm"
+                 [(ngModel)]="filtres.idPersonne"
+                 placeholder="ID...">
+        </th>
+
+        <th>
+          <button class="btn btn-sm btn-light"
+                  title="Effacer les filtres"
+                  (click)="filtres = {
+                    numAbonnement: '',
+                    denominationClient: '',
+                    dateDebut: '',
+                    dateFin: '',
+                    estAbonnementEnCours: '',
+                    login: '',
+                    dateDerniereConnexion: '',
+                    dernierCanalConnexion: '',
+                    qualite: '',
+                    idPersonne: ''
+                  }">
+            <i class="bi bi-x-circle"></i>
+          </button>
+        </th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let abonnement of abonnementsFiltres"
+          (click)="selectionnerAbonnement(abonnement)"
+          [class.table-primary]="
+            abonnementSelectionne?.numAbonnement === abonnement.numAbonnement
+          "
+          style="cursor: pointer;">
+
+        <td>{{ abonnement.numAbonnement }}</td>
+        <td>{{ abonnement.denominationClient }}</td>
+        <td>{{ abonnement.dateDebut | date:'dd/MM/yyyy' }}</td>
+        <td>{{ abonnement.dateFin | date:'dd/MM/yyyy' }}</td>
+        <td>{{ abonnement.estAbonnementEnCours }}</td>
+        <td>{{ abonnement.login }}</td>
+        <td>{{ abonnement.dateDerniereConnexion | date:'dd/MM/yyyy' }}</td>
+        <td>{{ abonnement.dernierCanalConnexion }}</td>
+        <td>{{ abonnement.qualite }}</td>
+        <td>{{ abonnement.idPersonne }}</td>
+        <td>...</td>
+
+      </tr>
+
+      <tr *ngIf="abonnementsFiltres.length === 0">
+        <td colspan="11" class="text-center text-muted">
+          Aucun abonnement trouvé.
+        </td>
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>
+
+
+      <button
+        type="button"
+        class="btn btn-light-primary mt-2"
+        (click)="chargerAbonnements()">
+
+        <i class="ki-duotone ki-arrows-circle fs-2"></i>
+        Actualiser
+
+      </button>
+
+    </div>
+
+  </div>
+  </div>
+
+
+  <!-- DETAIL ABONNEMENT -->
+  <div class="col-lg-7">
+
+    <div class="card">
+
+      <div class="card-header">
+
+        <h3 class="card-title">DETAIL</h3>
+
+      </div>
+
+      <div class="card-body">
+
+        <form [formGroup]="form">
+
+          <div class="row">
+
+            <!-- ABONNEMENT -->
+            <div class="col-md-6 mb-4">
+
+              <label class="form-label fw-bold">
+                ABONNEMENT N°
+              </label>
+
+              <input
+                type="text"
+                class="form-control"
+                formControlName="numAbonnement"
+                readonly>
+
+            </div>
+
+
+            <!-- DATE ABONNEMENT -->
+            <div class="col-md-6 mb-4">
+
+              <label class="form-label fw-bold">
+                DATE ABONNEMENT
+              </label>
+
+              <div class="input-group">
+
+            <input
+                class="form-control"
+                placeholder="jj/mm/aaaa"
+                formControlName="dateDebut"
+                ngbDatepicker
+                #d="ngbDatepicker"
+                (click)="d.toggle()">
+
+            <button
+                class="btn btn-outline-secondary"
+                type="button"
+                (click)="d.toggle()">
+                <i class="ki-duotone ki-calendar fs-2"></i>
+            </button>
+
+            </div>
+              <!-- <input
+                type="date"
+                class="form-control"
+                formControlName="dateDebut"> -->
+
+            </div>
+
+
+            <!-- NUMERO -->
+            <div class="col-md-6 mb-4">
+
+              <label class="form-label fw-bold">
+                N° <span class="text-danger">*</span>
+              </label>
+
+              <input
+                type="number"
+                class="form-control"
+                formControlName="idPersonne"
+                [readOnly]="true">
+                
+            </div>
+
+
+            <!-- ACTIONNAIRE -->
+            <div class="col-md-6 mb-4">
+
+              <label class="form-label fw-bold">
+                ACTIONNAIRE/DISTRIBUTEUR
+              </label>
+            <ng-multiselect-dropdown
+                            [settings]="personneSettings"
+                            [placeholder]="'Sélectionnez une ou plusieurs personne(s)'"
+                            formControlName="actionnaireDistributeur"
+                            [data]="personne"
+                            [disabled]="griseActionnaire"
+                            (onFilterChange)="onFilterChange($event)"
+                            (onDropDownClose)="onDropDownClose($event)"
+                            (onSelect)="onItemSelect($event)"
+                            (onDeSelect)="onDeSelect($event)"
+                            (onSelectAll)="onSelectAll($event)"
+                            (onDeSelectAll)="onDeSelectAll($event)">
+                          </ng-multiselect-dropdown>
+              <!-- <input
+                type="text"
+                class="form-control"
+                formControlName="actionnaireDistributeur"
+                readonly> -->
+
+            </div>
+
+
+            <!-- PROFIL -->
+            <div class="col-md-12 mb-4">
+
+              <label class="form-label fw-bold">
+                PROFIL
+              </label>
+
+              <select
+                class="form-select"
+                formControlName="qualite">
+
+                <option value="">Sélectionner un profil</option>
+
+                <option value="ACTIONNAIRES">
+                  ACTIONNAIRES
+                </option>
+                <option value="DISTRIBUTEURS">
+                  DISTRIBUTEURS
+                </option>
+
+              </select>
+
+            </div>
+
+
+            <!-- LOGIN -->
+            <div class="col-md-6 mb-4">
+
+              <label class="form-label fw-bold">
+                LOGIN
+              </label>
+
+              <input
+                type="text"
+                class="form-control"
+                formControlName="login"
+                [readOnly]="true">
+                
+            </div>
+
+
+            <!-- MOT DE PASSE -->
+            <div class="col-md-6 mb-4">
+
+              <label class="form-label fw-bold">
+                MOT DE PASSE
+              </label>
+
+              <input
+                type="password"
+                class="form-control"
+                formControlName="password">
+
+            </div>
+
+          </div>
+
+
+          <!-- BOUTONS -->
+          <div class="d-flex justify-content-end gap-2">
+
+            <button
+              type="button"
+              class="btn btn-light-primary"
+              (click)="nouveau()">
+
+              <i class="ki-duotone ki-plus fs-2"></i>
+              {{libelleNouveau}}
+
+            </button>
+
+
+            <button
+              type="button"
+              class="btn btn-light-success"
+              (click)="reinitialiser()">
+
+              <i class="ki-duotone ki-arrows-circle fs-2"></i>
+              {{libelleEnregistrer}}
+
+            </button>
+
+
+            <button
+              type="button"
+              class="btn btn-light-danger"
+              (click)="cloturer()"
+              [disabled]="!abonnementSelectionne">
+
+              <i class="ki-duotone ki-cross fs-2"></i>
+              Clôturer
+
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

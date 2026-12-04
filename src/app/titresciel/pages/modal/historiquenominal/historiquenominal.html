@@ -1,0 +1,199 @@
+
+<!-- Bouton permettant d'ouvrir le modal -->
+<button
+  type="button"
+  class="btn btn-primary"
+  (click)="ouvrirModal(modalNominal)">
+  Afficher
+</button>
+<button style="margin-left: 10px;"
+  type="button"
+  class="btn btn-danger"
+  (click)="fermerModal()">
+  Fermer
+</button>
+
+<!-- Modal -->
+<ng-template #modalNominal let-modal>
+
+  <div class="modal-header">
+    <h5 class="modal-title">
+      Historique nominal
+    </h5>
+
+    <button
+      type="button"
+      class="btn-close"
+      aria-label="Fermer"
+      (click)="modal.dismiss()">
+    </button>
+  </div>
+
+  <div class="modal-body">
+
+    <div class="nominal-container">
+
+      <!-- GridView -->
+      <div class="nominal-grid-container">
+
+        <table class="table nominal-grid">
+
+          <thead>
+
+            <tr class="header-row">
+              <th >
+                TITRE
+              </th>
+              <th class="date-column">
+                DATE
+              </th>
+
+              <th class="nominal-column">
+                NOMINAL
+              </th>
+            </tr>
+
+            <!-- Ligne de filtre -->
+            <tr class="filter-row">
+              <th></th>  
+              <th>
+                <span class="filter-symbol">≡</span>
+                <span class="filter-icon">▼</span>
+              </th>
+
+              <th>
+                <span class="filter-symbol">≡</span>
+                <span class="filter-icon">▼</span>
+              </th>
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            <tr
+              *ngFor="let ligne of nominals"
+              [class.selected-row]="nominalSelectionne === ligne.num"
+              (click)="selectionnerLigne(ligne)">
+              <td >
+                {{ligne.designationTitre}}
+
+              </td>
+              <!-- DATE -->
+              <td class="date-column">
+
+                <ng-container *ngIf="ligne.isNew; else dateAffichage">
+
+                  <!-- <input
+                    type="date"
+                    class="cell-input date-input"
+                    [(ngModel)]="ligne.dateOperation"
+                    (click)="$event.stopPropagation()"
+                    /> -->
+                <input type="text" class="cell-input date-input"
+                       placeholder="dd/mm/yyyy" ngbDatepicker #d="ngbDatepicker" aria-label="Date émission" aria-describedby="basic-addon6"
+                       [(ngModel)]="ligne.dateOperation"
+                      (click)="$event.stopPropagation()"/> 
+                <!--end::Input-->
+                 <!-- <span (click)="d.toggle()" class="btn btn-sm btn-outline-secondary input-group-text" id="basic-addon6">
+                      <i class="ki-duotone ki-calendar fs-4"><span class="path1"></span><span class="path2"></span></i>
+                  </span> -->
+                </ng-container>
+
+                <ng-template #dateAffichage>
+                  {{ formaterDate(ligne.dateOperation)  }}
+                </ng-template>
+
+              </td>
+
+              <!-- NOMINAL -->
+              <td class="nominal-column">
+
+                <ng-container *ngIf="ligne.isNew; else nominalAffichage">
+
+                  <input
+                    type="number"
+                    class="cell-input nominal-input"
+                    [(ngModel)]="ligne.nominal"
+                    (click)="$event.stopPropagation()">
+
+                </ng-container>
+
+                <ng-template #nominalAffichage>
+                  {{ formaterNominal(ligne.nominal) }}
+                </ng-template>
+
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <!-- Barre verticale des actions -->
+      <div class="nominal-toolbar">
+
+        <!-- Ajouter -->
+        <button
+          type="button"
+          class="toolbar-button"
+          *ngIf="!hasNewLine"
+          title="Ajouter une ligne"
+          (click)="ajouterLigne()">
+
+          <span class="plus-icon">+</span>
+
+        </button>
+
+        <!-- Actualiser -->
+        <button
+          type="button"
+          class="toolbar-button"
+          title="Actualiser"
+          (click)="actualiser()">
+
+          <span class="refresh-icon">⟳</span>
+
+        </button>
+
+        <!-- Supprimer -->
+        <button
+          type="button"
+          class="toolbar-button"
+          *ngIf="!hasNewLine"
+          title="Supprimer la ligne sélectionnée"
+          (click)="supprimerLigne()">
+
+          <span class="delete-icon">×</span>
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="modal-footer">
+
+    <button
+      type="button"
+      class="btn btn-light"
+      (click)="modal.dismiss()">
+      Fermer
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-primary"
+      *ngIf="hasNewLine"
+      (click)="enregistrerLigne(nominals[0])">
+      Enregistrer
+    </button>
+
+  </div>
+
+</ng-template>

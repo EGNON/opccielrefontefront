@@ -1,4 +1,4 @@
-import {Component, Input, OnDestroy, OnInit} from '@angular/core';
+import {Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges} from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {Observable, Subscription, tap} from "rxjs";
 import {Opcvm} from "../../../../models/opcvm";
@@ -29,8 +29,11 @@ export class Step2Component implements OnInit, OnDestroy{
     private typeAffectationService: TypeAffectationVlService) {}
 
   ngOnInit() {
+    console.log("default values",this.defaultValues)
     this.initForm();
+    console.log("form avant=",this.form.value)
     this.updateParentModel({}, this.checkForm());
+    console.log("form après=",this.form.value)
     this.typeAffectation$ = this.getAllTypeAffectation().pipe(
       map(resp => resp.data)
     );
@@ -43,7 +46,9 @@ export class Step2Component implements OnInit, OnDestroy{
         this.defaultValues.dureeMinimalPlacement,
         [Validators.required],
       ],
-      uniteDureeMinimalPlacement: [this.defaultValues.uniteDureeMinimalPlacement.trim(), [Validators.required]],
+      uniteDureeMinimalPlacement: [this.defaultValues.uniteDureeMinimalPlacement!==null &&
+        this.defaultValues.uniteDureeMinimalPlacement!==undefined
+        ?this.defaultValues.uniteDureeMinimalPlacement.trim():null, [Validators.required]],
       valeurMinimalPlacement: [this.defaultValues.valeurMinimalPlacement, [Validators.required]],
       typeAffectationTitre: [this.defaultValues.typeAffectationTitre, [Validators.required]],
       periodiciteCalculValeurLiquidativeOpcvm: [
@@ -51,18 +56,25 @@ export class Step2Component implements OnInit, OnDestroy{
         [Validators.required]
       ],
       unitePeriodiciteCalculValeurLiquidative: [
-        this.defaultValues.unitePeriodiciteCalculValeurLiquidative.trim(),
+        this.defaultValues.unitePeriodiciteCalculValeurLiquidative!==null &&
+        this.defaultValues.unitePeriodiciteCalculValeurLiquidative!==undefined
+        ?this.defaultValues.unitePeriodiciteCalculValeurLiquidative.trim():null,
         [Validators.required]
       ],
       debutExerciceActuelOpcvm: [new NgbDate(dateDebExo.getFullYear(), dateDebExo.getMonth()+1, dateDebExo.getDate())],
       finExerciceActuelOpcvm: [new NgbDate(dateDebExo.getFullYear(), dateDebExo.getMonth()+1, dateDebExo.getDate())],
-      tauxTAF: [this.defaultValues.tauxTAF.toString()],
+      tauxTAF: [this.defaultValues.tauxTAF!==null && this.defaultValues.tauxTAF!==undefined
+        ?this.defaultValues.tauxTAF.toString():'0'],
       appliqueeTAF: [this.defaultValues.appliqueeTAF],
       appliqueeTVA: [this.defaultValues.appliqueeTVA],
-      tauxRetrocessionSouscription: [this.defaultValues.tauxRetrocessionSouscription.toString(), [Validators.required]],
-      tauxRetrocessionRachat: [this.defaultValues.tauxRetrocessionRachat.toString(), [Validators.required]],
-      tauxCommissionSouscription: [this.defaultValues.tauxCommissionSouscription.toString(), [Validators.required]],
-      tauxCommissionRachat: [this.defaultValues.tauxCommissionRachat.toString(), [Validators.required]],
+      tauxRetrocessionSouscription: [this.defaultValues.tauxRetrocessionSouscription!==null && this.defaultValues.tauxRetrocessionSouscription!==undefined
+        ?this.defaultValues.tauxRetrocessionSouscription.toString():'0', [Validators.required]],
+      tauxRetrocessionRachat: [this.defaultValues.tauxRetrocessionRachat!==null && this.defaultValues.tauxRetrocessionRachat!==undefined
+        ?this.defaultValues.tauxRetrocessionRachat.toString():'0', [Validators.required]],
+      tauxCommissionSouscription: [this.defaultValues.tauxCommissionSouscription!==null && this.defaultValues.tauxCommissionSouscription!==undefined
+        ?this.defaultValues.tauxCommissionSouscription.toString():'0', [Validators.required]],
+      tauxCommissionRachat: [this.defaultValues.tauxCommissionRachat!==null && this.defaultValues.tauxCommissionRachat!==undefined
+        ?this.defaultValues.tauxCommissionRachat.toString():'0', [Validators.required]],
       visaNoteInformation: [this.defaultValues.visaNoteInformation, [Validators.required]],
     });
 
@@ -73,9 +85,16 @@ export class Step2Component implements OnInit, OnDestroy{
   }
 
   checkForm() {
-    return !this.form.get('accountName')?.hasError('required');
+    // return !this.form.get('accountName')?.hasError('required');
+    return this.form.valid;
   }
+  // ngOnChanges(changes: SimpleChanges): void {
+  // if (changes['defaultValues'] && this.defaultValues) {
+  //   this.initForm();
 
+  //   this.updateParentModel(this.form.value, this.checkForm());
+  // }
+// }     
   getAllTypeAffectation() {
     return this.typeAffectationService.get();
   }

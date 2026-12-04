@@ -1,0 +1,146 @@
+
+
+
+<div class="card shadow-sm generation-container">
+
+  <!-- EN-TETE -->
+  <!-- <div class="card-header">
+    <h5 class="mb-0 text-primary">
+      Génération automatique des comptes mobiles
+    </h5>
+  </div> -->
+
+  <div class="card-body generation-body">
+
+    <!-- BOUTONS DU HAUT -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+      <button
+        type="button"
+        class="btn btn-light-primary"
+        (click)="consulterMailsEnAttente()">
+
+        <i class="bi bi-envelope me-2"></i>
+        {{libelleMailEnAttente}}
+        <span class="badge bg-danger ms-2">
+          {{ nombreMailsEnAttente }}
+        </span>
+
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-primary"
+        [disabled]="!afficherMailsEnAttente"
+        (click)="envoyerMails()">
+
+        <i class="bi bi-send me-2"></i>
+        Envoyer
+
+      </button>
+
+    </div>
+
+    <!-- TITRE DE LA GRILLE -->
+    <div class="bg-light border p-2">
+      <strong>Actionnaires sans abonnements</strong>
+    </div>
+
+    <!-- ZONE SCROLLABLE UNIQUEMENT -->
+    <div class="table-scroll">
+
+      <table class="table table-bordered table-hover align-middle mb-0">
+
+        <thead class="table-light sticky-top">
+
+          <tr>
+            <th style="width: 45px;" class="text-center">
+              <input
+                type="checkbox"
+                class="form-check-input"
+                [checked]="tousSelectionnes"
+                [indeterminate]="selectionPartielle"
+                (change)="selectionnerTous($event)"
+              />
+            </th>
+            <th>CLIENT</th>
+            <th>QUALITE</th>
+            <th>EMAIL</th>
+          </tr>
+
+          <tr>        
+            <th></th>
+            <th>
+              <input
+                type="text"
+                class="form-control form-control-sm"
+                placeholder="Rechercher un client"
+              />
+            </th>
+            <th>
+              <input
+                type="text"
+                class="form-control form-control-sm"
+                placeholder="Rechercher une qualite"
+              />
+            </th>
+            <th>
+              <input
+                type="text"
+                class="form-control form-control-sm"
+                placeholder="Rechercher un email"
+              />
+            </th>
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          @for (actionnaire of actionnaires; track actionnaire.idPersonne) {
+            <tr>
+              <td class="text-center">
+                <input
+                  type="checkbox"
+                  class="form-check-input"
+                  [checked]="estSelectionne(actionnaire)"
+                  (change)="selectionnerActionnaire(actionnaire, $event)"
+                />
+              </td>
+
+              <td>{{ actionnaire.intitule }}</td>
+              <td>{{ actionnaire.qualite }}</td>
+              <td>{{ actionnaire.email }}</td>
+            </tr>
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <!-- BOUTONS DU BAS -->
+    <div class="d-flex justify-content-between mt-3">
+
+      <button
+        type="button"
+        class="btn btn-outline-primary"
+        (click)="actualiser()">
+        <i class="bi bi-arrow-repeat me-1"></i>
+        Actualiser
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-primary"
+        [disabled]="comptesSelectionnes.length === 0"
+        (click)="genererInfosCompte()">
+        Générer infos compte
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

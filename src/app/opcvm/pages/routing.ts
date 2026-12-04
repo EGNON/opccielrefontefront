@@ -133,6 +133,12 @@ const OpcvmRouting: Routes = [
     data: { layout: 'dark-sidebar' },
   },
   {
+    path: 'cloture0',
+    // canActivate: [OpcvmAuthGuard],
+    loadChildren: () => import('./cloture0/cloture0-module').then((m) => m.Cloture0Module),
+    data: { layout: 'dark-sidebar' },
+  },
+  {
     path: 'ordre',
     // canActivate: [OpcvmAuthGuard],
     loadChildren: () => import('./ordre/ordre.module').then((m) => m.OrdreModule),

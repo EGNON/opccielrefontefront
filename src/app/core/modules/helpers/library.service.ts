@@ -1384,6 +1384,48 @@ export class LibraryService implements OnDestroy{
                 }
               ]
             },
+
+            {
+              allow: null,
+              title: 'Abonnement',
+              icon: 'graph-up',
+              page: '',
+              role: '',
+              translate: '',
+              dataLink: '',
+              parent: 'APPLICATION',
+              children: [
+                {
+                  allow:true,// this.authService.isGrantedRole('ROLE_NAVBENCHMARK'),
+                  title: 'Activation accès web/mobile',
+                  page: '/app/standard/abonnementwebmobile/liste',
+                  role: 'ROLE_NAVBENCHMARK',
+                  icon: '',
+                  translate: '',
+                  dataLink: '',
+                  parent: 'Risque',
+                  route: RisqueRouting.find((value, index, obj) =>
+                    ('/standard/abonnementwebmobile/liste').includes(value.path!)),
+                  children: []
+                },
+                {
+                  allow:true,// this.authService.isGrantedRole('ROLE_NAVBENCHMARK'),
+                  title: 'Génération des comptes',
+                  page: '/app/standard/abonnementwebmobile/generationcompte',
+                  role: 'ROLE_NAVBENCHMARK',
+                  icon: '',
+                  translate: '',
+                  dataLink: '',
+                  parent: 'Risque',
+                  route: RisqueRouting.find((value, index, obj) =>
+                    ('/standard/abonnementwebmobile/generationcompte').includes(value.path!)),
+                  children: []
+                }
+               
+              ]
+            },
+
+
              {
                   allow: null,
                   title: 'Comptabilité',
@@ -2443,7 +2485,7 @@ export class LibraryService implements OnDestroy{
                 {
                   allow: this.authService.isGrantedRole('ROLE_CONSTITUTION_CAPITAL'),
                   title: 'Constitution de capital',
-                  page: '#',
+                  page: '/opcvm/cloture0/constitutioncapital',
                   role: 'ROLE_CONSTITUTION_CAPITAL',
                   icon: '',
                   translate: '',
@@ -2454,7 +2496,7 @@ export class LibraryService implements OnDestroy{
                 {
                   allow: this.authService.isGrantedRole('ROLE_VERIF_NIV1_CC'),
                   title: 'Vérification Niveau 1 (CC)',
-                  page: '#',
+                  page: '/opcvm/cloture0/constitutioncapital/verifn1',
                   role: 'ROLE_VERIF_NIV1_CC',
                   icon: '',
                   translate: '',
@@ -2465,7 +2507,7 @@ export class LibraryService implements OnDestroy{
                 {
                   allow: this.authService.isGrantedRole('ROLE_VERIF_NIV2_CC'),
                   title: 'Vérification Niveau 2 (CC)',
-                  page: '#',
+                  page: '/opcvm/cloture0/constitutioncapital/verifn2',
                   role: 'ROLE_VERIF_NIV2_CC',
                   icon: '',
                   translate: '',
@@ -2476,7 +2518,7 @@ export class LibraryService implements OnDestroy{
                 {
                   allow: this.authService.isGrantedRole('ROLE_VALO_POSTE_COMPTABLE'),
                   title: 'Valorisation des postes comptables',
-                  page: '#',
+                  page: '/opcvm/cloture/valorisationcodeposte',
                   role: 'ROLE_VALO_POSTE_COMPTABLE',
                   icon: '',
                   translate: '',
@@ -2487,7 +2529,7 @@ export class LibraryService implements OnDestroy{
                 {
                   allow: this.authService.isGrantedRole('ROLE_VERIF_NIV1_PC'),
                   title: 'Vérification Niveau 1 (PC)',
-                  page: '#',
+                  page: '/opcvm/cloture/verificationvalorisationcodeposteniveau1',
                   role: 'ROLE_VERIF_NIV1_PC',
                   icon: '',
                   translate: '',
@@ -2498,7 +2540,7 @@ export class LibraryService implements OnDestroy{
                 {
                   allow: this.authService.isGrantedRole('ROLE_VERIF_NIV2_PC'),
                   title: 'Vérification Niveau 2 (PC)',
-                  page: '#',
+                  page: '/opcvm/cloture/verificationvalorisationcodeposteniveau2',
                   role: 'ROLE_VERIF_NIV2_PC',
                   icon: '',
                   translate: '',
@@ -2507,9 +2549,9 @@ export class LibraryService implements OnDestroy{
                   children: []
                 },
                 {
-                  allow:false,// this.authService.isGrantedRole('ROLE_CLOTURE_SEANCE0'),
+                  allow: this.authService.isGrantedRole('ROLE_CLOTURE_SEANCE0'),
                   title: 'Clôture de la séance 0',
-                  page: '#',
+                  page: '/opcvm/cloture/seancevl',
                   role: 'ROLE_CLOTURE_SEANCE0',
                   icon: '',
                   translate: '',

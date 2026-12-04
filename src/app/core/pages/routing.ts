@@ -12,6 +12,13 @@ const CoreRouting: Routes = [
     data: { layout: 'dark-sidebar', role: 'ROLE_ETATS' },
   },
   {
+    path: 'standard/abonnementwebmobile',
+    canActivate: [checkRoleAccessGuard, checkPermissionAccessGuard],
+    // canActivateChild: [checkPermissionAccessGuard],
+    loadChildren: () => import('./abonnementwebmobile/abonnementwebmobile-module').then((m) => m.AbonnementwebmobileModule),
+    data: { layout: 'dark-sidebar', role: 'ROLE_ETATS' },
+  },
+  {
     path: 'standard/historiqueactionnaire',
     canActivate: [checkRoleAccessGuard, checkPermissionAccessGuard],
     // canActivateChild: [checkPermissionAccessGuard],
